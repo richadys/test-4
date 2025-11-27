@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nearby Buses</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    .back-btn {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        padding: 10px 16px;
+        background: #ffc107;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        z-index: 1000;
+    }
+    .back-btn:hover { background: #e0a800; }
+
+    .container { padding: 16px; }
+    .bus-card {
+        background: white;
+        padding: 12px;
+        margin-bottom: 12px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .bus-card h3 { margin: 0 0 4px 0; }
+    .bus-card p { margin: 2px 0; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<button class="back-btn" onclick="goBack()">← Back</button>
+
+<header class="page-header">
+    <h1>📍 Nearby Buses</h1>
+</header>
+
+<div class="container" id="nearby-list">
+    <p>Loading nearby buses...</p>
+</div>
+
+<script>
+function goBack() {
+    if(window.history.length > 1) window.history.back();
+    else window.location.href = 'home.html';
+}
+
+function getNearbyBuses() {
+    const list = document.getElementById('nearby-list');
+    list.innerHTML = '';
+
+    if (!navigator.geolocation) {
+        list.innerHTML = "<p>Geolocation is not supported by your browser.</p>";
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(position => {
+        const { latitude, longitude } = position.coords;
+        const buses = JSON.parse(localStorage.getItem('buses')) || [];
+
+        if(buses.length === 0){
+            list.innerHTML = "<p>No buses available nearby.</p>";
+            return;
+        }
+
+        buses.forEach(bus => {
+            const card = document.createElement('div');
+            card.className = 'bus-card';
+            card.innerHTML = `
+                <h3>${bus.name}</h3>
+                <p>Route: ${bus.route}</p>
+                <p>Contact: ${bus.contact}</p>
+            `;
+            list.appendChild(card);
+        });
+    }, err => {
+        list.innerHTML = "<p>Unable to retrieve your location.</p>";
+    });
+}
+
+document.addEventListener('DOMContentLoaded', getNearbyBuses);
+</script>
+
+</body>
+</html>

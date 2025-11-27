@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome – Ride On</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .splash-screen {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0059ff 0%, #2b9bff 100%);
+            color: white;
+            font-family: Inter, sans-serif;
+        }
+
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: scaleUp 2s ease-in-out;
+        }
+
+        .logo-img {
+            width: 180px;
+            height: auto;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            object-fit: contain;
+        }
+
+        .loading-dots span {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            margin: 0 4px;
+            background: white;
+            border-radius: 50%;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        @keyframes scaleUp {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .owner-options {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .owner-buttons a {
+            display: inline-block;
+            margin: 10px;
+            padding: 14px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+        }
+
+        .btn-advertise { background: #28a745; }
+        .btn-find { background: #007bff; }
+    </style>
+</head>
+
+<body class="splash-screen">
+
+<!-- Splash Logo & Loading -->
+<div class="logo-box">
+    <img id="mainLogo" src="images/rideon-logo.png" alt="Ride On Logo" class="logo-img">
+
+    <h1>Welcome to Ride On</h1>
+
+    <div class="loading-dots">
+        <span></span><span></span><span></span>
+    </div>
+</div>
+
+<div class="owner-options">
+    <h2>Are you a Bus Owner or Passenger?</h2>
+    <div class="owner-buttons">
+        <a href="advertise.html" class="btn-advertise">Advertise Your Bus</a>
+        <a href="login.html" class="btn-find">Find a Bus</a>
+    </div>
+</div>
+
+<script>
+    // LOGO FALLBACK DETECTOR
+    document.getElementById("mainLogo").onerror = () => {
+        console.warn("Logo not found — using fallback text.");
+        document.getElementById("mainLogo").style.display = "none";
+    };
+
+    // Auto redirect after 10 seconds
+    setTimeout(() => {
+        window.location.href = "login.html";
+    }, 10000);
+</script>
+
+</body>
+</html>

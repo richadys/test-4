@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Bus</title>
+
+    <!-- Use your main site styling -->
+    <link rel="stylesheet" href="style.css">
+
+    <script src="app.js" defer></script>
+
+    <style>
+        /* Page header styling */
+        .page-header h1 {
+            color: #ff004f;
+            margin-bottom: 20px;
+        }
+
+        /* Form section box */
+        .content-section {
+            background: #262626;
+            padding: 30px;
+            border-radius: 10px;
+            color: #fff;
+            margin-top: 20px;
+        }
+
+        /* Submit button (matches your .btn btn2 style) */
+        #add-bus-form button {
+            background: #ff004f;
+            color: #fff;
+            border: none;
+            padding: 14px;
+            font-size: 18px;
+            border-radius: 6px;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #add-bus-form button:hover {
+            background: #d90045;
+        }
+
+        /* Success popup */
+        .success-popup {
+            position: fixed;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #28a745;
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: top 0.5s;
+            z-index: 9999;
+        }
+        .success-popup.show {
+            top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Topbar -->
+<header class="topbar">
+    <div class="brand">
+        <h1>Ride On – Owner Panel</h1>
+        <span class="sub">Add your bus</span>
+    </div>
+
+    <span class="hamburger" onclick="toggleMenu()">☰</span>
+
+    <div class="topbar-buttons" id="menu">
+        <button onclick="window.location.href='owners.html'">Dashboard</button>
+        <button onclick="window.location.href='home.html'">Home</button>
+        <button onclick="window.location.href='about.html'">About</button>
+        <button onclick="window.location.href='contact.html'">Contact</button>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="page-header">
+        <h1>➕ Add New Bus</h1>
+    </div>
+
+    <section class="content-section">
+        <form id="add-bus-form">
+
+            <label for="bus-name">Bus Name</label>
+            <input type="text" id="bus-name" placeholder="Enter bus name" required>
+
+            <label for="bus-route">Route</label>
+            <input type="text" id="bus-route" placeholder="e.g., Accra → Kumasi" required>
+
+            <label for="bus-price">Price</label>
+            <input type="number" id="bus-price" placeholder="Ticket price" required>
+
+            <label for="bus-currency">Currency</label>
+            <input type="text" id="bus-currency" placeholder="GHC / USD" required>
+
+            <label for="bus-contact">Contact Number</label>
+            <input type="tel" id="bus-contact" placeholder="Bus owner contact" required>
+
+            <button type="submit">Add Bus</button>
+        </form>
+    </section>
+
+</div>
+
+<script>
+document.getElementById('add-bus-form').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const name = document.getElementById('bus-name').value.trim();
+    const route = document.getElementById('bus-route').value.trim();
+    const price = document.getElementById('bus-price').value.trim();
+    const currency = document.getElementById('bus-currency').value.trim();
+    const contact = document.getElementById('bus-contact').value.trim();
+    const owner = localStorage.getItem("userName") || "Owner";
+
+    if(!name || !route || !price || !currency || !contact){
+        alert("Please fill all fields.");
+        return;
+    }
+
+    let buses = JSON.parse(localStorage.getItem("buses")) || [];
+    buses.push({ name, route, price, currency, contact, owner });
+    localStorage.setItem("buses", JSON.stringify(buses));
+
+    // Success popup
+    const popup = document.createElement('div');
+    popup.className = 'success-popup show';
+    popup.innerText = `Bus "${name}" added successfully!`;
+    document.body.appendChild(popup);
+
+    setTimeout(() => popup.classList.remove('show'), 2500);
+    setTimeout(() => popup.remove(), 3500);
+
+    // Reset form
+    this.reset();
+});
+</script>
+
+</body>
+</html>

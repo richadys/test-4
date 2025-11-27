@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promotions & Deals</title>
+<link rel="stylesheet" href="contact.css">
+<style>
+    .back-btn {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        padding: 8px 14px;
+        background: #ffc107;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        z-index: 1000;
+        font-weight: bold;
+    }
+    .back-btn:hover { background: #e0a800; }
+
+    .container { padding: 16px; max-width: 800px; margin: 80px auto 20px auto; }
+
+    .page-header h1 { text-align: center; margin-bottom: 24px; }
+
+    .bus-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+
+    .bus-card {
+        background: #fff;
+        padding: 14px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .bus-card:hover { transform: translateY(-3px); box-shadow: 0 8px 16px rgba(0,0,0,0.15); }
+
+    .bus-card h2 { margin: 0 0 6px 0; font-size: 20px; }
+    .bus-card p { margin: 4px 0; font-size: 14px; color: #333; }
+    .bus-card button {
+        margin-top: 8px;
+        width: 100%;
+        padding: 10px 0;
+        border: none;
+        border-radius: 6px;
+        background: #28a745;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    .bus-card button:hover { background: #218838; }
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<header class="topbar">
+    <div class="brand">
+        <h1>Bus Finder</h1>
+        <span class="sub">Promotions & Deals</span>
+    </div>
+    <span class="hamburger" onclick="toggleMenu()">☰</span>
+    <div class="topbar-buttons">
+        <button onclick="window.location.href='home.html'">Home</button>
+        <button onclick="window.location.href='owners.html'">Dashboard</button>
+        <button onclick="window.location.href='about.html'">About</button>
+        <button onclick="window.location.href='contact.html'">Contact</button>
+        <button onclick="window.location.href='faq.html'">FAQ</button>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<a href="home.html" class="back-btn">← Back</a>
+
+<div class="container">
+    <div class="page-header">
+        <h1>🎉 Promotions & Deals</h1>
+    </div>
+
+    <section class="content-section">
+        <p>Check out the latest deals and discounts from your favorite bus operators! Grab these offers while they last.</p>
+
+        <div class="bus-list" id="promotions-list">
+            <!-- Promotions will be dynamically loaded here -->
+        </div>
+    </section>
+</div>
+
+<script>
+// Sample promotions
+const promotions = [
+    { name: "VIP Express", route: "Accra → Kumasi", price: "100 GHC", discount: "Save 20 GHC!", owner: "Kofi Transport" },
+    { name: "City Connect", route: "Accra → Cape Coast", price: "70 GHC", discount: "10% off today!", owner: "Ama Ventures" },
+    { name: "STC Deluxe", route: "Kumasi → Takoradi", price: "120 GHC", discount: "Save 15 GHC on first booking", owner: "STC Transport" }
+];
+
+function loadPromotions() {
+    const promotionsList = document.getElementById('promotions-list');
+    promotionsList.innerHTML = '';
+    promotions.forEach(promo => {
+        const card = document.createElement('div');
+        card.classList.add('bus-card');
+        card.innerHTML = `
+            <h2>${promo.name}</h2>
+            <p><strong>Route:</strong> ${promo.route}</p>
+            <p><strong>Price:</strong> ${promo.price}</p>
+            <p><strong>Offer:</strong> ${promo.discount}</p>
+            <p><strong>Owner:</strong> ${promo.owner}</p>
+            <button onclick="bookBus('${promo.name}', '${promo.owner}')">Book Now</button>
+        `;
+        promotionsList.appendChild(card);
+    });
+}
+
+function bookBus(busName, ownerName) {
+    alert(`Booking initiated for ${busName} by ${ownerName}`);
+    // Optional: redirect to booking page or add to localStorage
+}
+
+document.addEventListener('DOMContentLoaded', loadPromotions);
+</script>
+
+</body>
+</html>

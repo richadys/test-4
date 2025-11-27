@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Available Buses – Ride On</title>
+<link rel="stylesheet" href="contact.css">
+<style>
+body { font-family: 'Poppins', sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
+.back-btn {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    padding: 8px 14px;
+    background: #ffc107;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    z-index: 1000;
+    font-weight: bold;
+}
+.back-btn:hover { background: #e0a800; }
+
+.container { padding: 16px; max-width: 1000px; margin: 80px auto 20px auto; }
+
+.page-header h1 { text-align: center; margin-bottom: 24px; color: #007bff; }
+
+.controls { display: flex; gap: 12px; margin-bottom: 16px; }
+.controls input, .controls select {
+    flex:1; padding:10px 12px; border-radius:6px; border:1px solid #ccc;
+}
+
+.bus-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.bus-card {
+    background: #fff;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.bus-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.bus-card h2 { margin-bottom: 8px; color: #0059ff; }
+.bus-card p { margin: 4px 0; }
+.bus-card button {
+    margin-top: 12px;
+    width: 100%;
+    padding: 10px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.bus-card button:hover { background: #218838; }
+</style>
+</head>
+<body>
+
+<a href="home.html" class="back-btn">← Back</a>
+
+<div class="container">
+    <div class="page-header">
+        <h1>🚌 Available Buses</h1>
+    </div>
+
+    <div class="controls">
+        <input type="text" id="search" placeholder="Search by name or route">
+        <select id="filter">
+            <option value="">All Prices</option>
+            <option value="low">Low to High</option>
+            <option value="high">High to Low</option>
+        </select>
+    </div>
+
+    <div class="bus-list" id="bus-list">
+        <!-- Buses will be loaded here dynamically -->
+    </div>
+</div>
+
+<script>
+// Example bus data (can be loaded from localStorage or API)
+let buses = [
+    { name: "VIP Express", route: "Accra → Kumasi", price: 100, owner: "Kofi Transport", contact: "0544989627" },
+    { name: "City Connect", route: "Accra → Cape Coast", price: 70, owner: "Ama Ventures", contact: "0245678901" },
+    { name: "STC Deluxe", route: "Kumasi → Takoradi", price: 120, owner: "STC Transport", contact: "0551234567" }
+];
+
+const busListDiv = document.getElementById('bus-list');
+const searchInput = document.getElementById('search');
+const filterSelect = document.getElementById('filter');
+
+function displayBuses(busesArray){
+    busListDiv.innerHTML = '';
+    if(busesArray.length === 0){
+        busListDiv.innerHTML = '<p>No buses found.</p>';
+        return;
+    }
+    busesArray.forEach(bus => {
+        const div = document.createElement('div');
+        div.className = 'bus-card';
+        div.innerHTML = `
+            <h2>${bus.name}</h2>
+            <p><strong>Route:</strong> ${bus.route}</p>
+            <p><strong>Price:</strong> ${bus.price} GHC</p>
+            <p><strong>Owner:</strong> ${bus.owner}</p>
+            <p><strong>Contact:</strong> ${bus.contact}</p>
+            <button onclick="bookBus('${bus.name}', ${bus.price})">Book Now</button>
+        `;
+        busListDiv.appendChild(div);
+    });
+}
+
+function bookBus(name, price){
+    localStorage.setItem('selectedBus', JSON.stringify({name, price}));
+    window.location.href = 'payment.html'; // Redirect to payment
+}
+
+// Initial display
+displayBuses(buses);
+
+// Search & filter
+searchInput.addEventListener('input', () => {
+    const searchTerm = searchInput.value.toLowerCase();
+    let filtered = buses.filter(bus => 
+        bus.name.toLowerCase().includes(searchTerm) || 
+        bus.route.toLowerCase().includes(searchTerm)
+    );
+
+    // Apply price filter
+    if(filterSelect.value === 'low'){
+        filtered.sort((a,b)=> a.price - b.price);
+    } else if(filterSelect.value === 'high'){
+        filtered.sort((a,b)=> b.price - a.price);
+    }
+
+    displayBuses(filtered);
+});
+
+filterSelect.addEventListener('change', () => {
+    searchInput.dispatchEvent(new Event('input'));
+});
+</script>
+
+</body>
+</html>

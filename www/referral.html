@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referral Program</title>
+<link rel="stylesheet" href="contact.css">
+<style>
+    .back-btn {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        padding: 8px 14px;
+        background: #ffc107;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        z-index: 1000;
+        font-weight: bold;
+    }
+    .back-btn:hover { background: #e0a800; }
+
+    .container { padding: 16px; max-width: 500px; margin: 80px auto 20px auto; }
+
+    .content-section {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .content-section input {
+        width: 70%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .content-section button {
+        padding: 10px 20px;
+        margin-left: 10px;
+        background: #28a745;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    .content-section button:hover { background: #218838; }
+</style>
+</head>
+<body>
+
+<a href="home.html" class="back-btn">← Back</a>
+
+<header class="page-header">
+    <h1>🤝 Referral Program</h1>
+</header>
+
+<div class="container">
+    <section class="content-section">
+        <p>Invite friends and earn discounts on your bookings!</p>
+        <div>
+            <input type="text" id="referral-code" value="REF123" readonly>
+            <button onclick="copyReferral()">Copy Code</button>
+        </div>
+        <p id="copy-msg" style="color: green; font-weight: bold; margin-top: 10px;"></p>
+    </section>
+</div>
+
+<script>
+function copyReferral() {
+    const code = document.getElementById('referral-code');
+    navigator.clipboard.writeText(code.value).then(() => {
+        const msg = document.getElementById('copy-msg');
+        msg.innerText = "Referral code copied: " + code.value;
+        setTimeout(() => msg.innerText = "", 3000); // clear message after 3s
+    }).catch(err => {
+        alert("Failed to copy referral code.");
+    });
+}
+</script>
+
+</body>
+</html>

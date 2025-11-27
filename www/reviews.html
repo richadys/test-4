@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bus Reviews & Ratings</title>
+<link rel="stylesheet" href="contact.css">
+<style>
+/* Back Button */
+.back-btn {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    padding: 8px 14px;
+    background: #ffc107;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    z-index: 1000;
+    font-weight: bold;
+}
+.back-btn:hover { background: #e0a800; }
+
+/* Container styling */
+.container { padding: 16px; max-width: 600px; margin: 80px auto 20px auto; }
+
+/* Content sections */
+.content-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Form styling */
+.content-section form input,
+.content-section form textarea,
+.content-section form select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.content-section form button {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.content-section form button:hover { background: #218838; }
+
+/* Reviews display */
+.review-card {
+    border: 1px solid #ddd;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    background-color: #fff;
+}
+.review-card strong { font-size: 16px; }
+.review-card small { color: #555; }
+</style>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<a href="home.html" class="back-btn">← Back</a>
+
+<header class="page-header">
+    <h1>📝 Bus Reviews & Ratings</h1>
+</header>
+
+<div class="container">
+    <section class="content-section">
+        <form id="review-form">
+            <label for="bus-name">Bus Name</label>
+            <input type="text" id="bus-name" placeholder="Enter bus name" required>
+
+            <label for="rating">Rating (1-5)</label>
+            <input type="number" id="rating" min="1" max="5" placeholder="Rate this bus" required>
+
+            <label for="feedback">Feedback</label>
+            <textarea id="feedback" placeholder="Write your review..." rows="4" required></textarea>
+
+            <button type="submit">Submit Review</button>
+        </form>
+    </section>
+
+    <section class="content-section" id="reviews-list">
+        <h2>All Reviews</h2>
+        <!-- Reviews will be displayed here -->
+    </section>
+</div>
+
+<script>
+const reviewForm = document.getElementById('review-form');
+
+reviewForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const busName = document.getElementById('bus-name').value.trim();
+    const rating = parseInt(document.getElementById('rating').value);
+    const feedback = document.getElementById('feedback').value.trim();
+
+    if(!busName || !feedback || rating < 1 || rating > 5) {
+        alert('Please provide valid details.');
+        return;
+    }
+
+    let reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+    reviews.push({ busName, rating, feedback, date: new Date().toLocaleString() });
+    localStorage.setItem('reviews', JSON.stringify(reviews));
+
+    alert(`Review submitted for ${busName}!`);
+    reviewForm.reset();
+    displayReviews();
+});
+
+function displayReviews() {
+    const reviewsList = document.getElementById('reviews-list');
+    reviewsList.innerHTML = '<h2>All Reviews</h2>';
+    const reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+    if(reviews.length === 0) {
+        reviewsList.innerHTML += '<p>No reviews yet.</p>';
+        return;
+    }
+    reviews.forEach(r => {
+        const div = document.createElement('div');
+        div.className = 'review-card';
+        div.innerHTML = `
+            <strong>${r.busName}</strong> - Rating: ${r.rating}/5<br>
+            ${r.feedback}<br>
+            <small>${r.date}</small>
+        `;
+        reviewsList.appendChild(div);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', displayReviews);
+</script>
+
+</body>
+</html>
